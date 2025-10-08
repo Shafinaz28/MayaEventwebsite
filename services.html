@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maya Events - Event Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gray-850': '#1f2937',
+                        'gray-950': '#0f172a'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .bg-hero {
+            background-image: url('https://images.pexels.com/photos/1190298/pexels-photo-1190298.jpeg?auto=compress&cs=tinysrgb&w=1260');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .bg-cta {
+            background-image: url('https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg?auto=compress&cs=tinysrgb&w=1260');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .polaroid {
+            transform: rotate(2deg);
+            transition: transform 0.3s ease;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg);
+        }
+
+        .polaroid:nth-child(2) {
+            transform: rotate(-2deg);
+        }
+
+        .polaroid:nth-child(3) {
+            transform: rotate(2deg);
+        }
+
+        .testimonial-card {
+            display: none;
+        }
+
+        .testimonial-card.active {
+            display: block;
+        }
+
+        /* Video Hero Styles */
+        .video-hero {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-hero video {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        @media (max-aspect-ratio: 16/9) {
+            .video-hero video {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        @media (min-aspect-ratio: 16/9) {
+            .video-hero video {
+                width: auto;
+                height: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+    <!-- Navigation -->
+    <nav
+        class="relative bg-gradient-to-r from-white/10 via-white/5 to-white/10 backdrop-blur-xl border-b border-white/20 sticky top-0 z-50 shadow-2xl">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-transparent to-teal-500/5"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Mobile Layout -->
+            <div class="md:hidden flex items-center justify-between h-16">
+                <button id="mobile-menu-button"
+                    class="relative text-white hover:text-blue-200 transition-all p-2 rounded-xl overflow-hidden group">
+                    <i class="relative z-10 fas fa-bars text-2xl"></i>
+                </button>
+                <div class="flex-1 flex justify-center">
+                    <img src="assets/images/MAYA_LOGO.png" alt="Maya Events Logo" class="h-12 w-auto">
+                </div>
+                <div>
+                    <button class="relative text-white px-3 py-2 rounded-xl transition-all overflow-hidden group">
+                        <i class="relative z-10 fas fa-mobile-alt text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Desktop Layout -->
+            <div class="hidden md:flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <img src="assets/images/MAYA_LOGO.png" alt="Maya Events Logo" class="h-14 w-auto">
+                </div>
+                <div class="flex items-center space-x-8">
+                    <a href="index.html"
+                        class="relative text-white hover:text-blue-200 transition-all px-4 py-2 text-sm font-medium rounded-xl overflow-hidden group">
+                        <div class="absolute inset-0 bg-white/20 backdrop-blur-sm rounded-xl"></div>
+                        <div
+                            class="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-teal-500/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span class="relative z-10">Home</span>
+                    </a>
+                    <a href="about.html"
+                        class="relative text-white/90 hover:text-blue-200 transition-all px-4 py-2 text-sm font-medium rounded-xl overflow-hidden group">
+                        <div
+                            class="absolute inset-0 bg-white/10 backdrop-blur-sm rounded-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <div
+                            class="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-teal-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span class="relative z-10">About</span>
+                    </a>
+                    <a href="services.html"
+                        class="relative text-white/90 hover:text-blue-200 transition-all px-4 py-2 text-sm font-medium rounded-xl overflow-hidden group">
+                        <div
+                            class="absolute inset-0 bg-white/10 backdrop-blur-sm rounded-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <div
+                            class="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-teal-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span class="relative z-10">Services</span>
+                    </a>
+                       <a href="gallery.html"
+                        class="relative text-white/90 hover:text-blue-200 transition-all px-4 py-2 text-sm font-medium rounded-xl overflow-hidden group">
+                        <div
+                            class="absolute inset-0 bg-white/10 backdrop-blur-sm rounded-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <div
+                            class="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-teal-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span class="relative z-10">Gallery</span>
+                    <a href="testimonials.html"
+                        class="relative text-white/90 hover:text-blue-200 transition-all px-4 py-2 text-sm font-medium rounded-xl overflow-hidden group">
+                        <div
+                            class="absolute inset-0 bg-white/10 backdrop-blur-sm rounded-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <div
+                            class="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-teal-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span class="relative z-10">Testimonials</span>
+                    </a>
+                    <a href="contact.html"
+                        class="relative text-white/90 hover:text-blue-200 transition-all px-4 py-2 text-sm font-medium rounded-xl overflow-hidden group">
+                        <div
+                            class="absolute inset-0 bg-white/10 backdrop-blur-sm rounded-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <div
+                            class="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-teal-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span class="relative z-10">Contact</span>
+                    </a>
+                </div>
+                <div>
+                    <button class="relative text-white px-4 py-2 rounded-xl transition-all overflow-hidden group">
+                        <div class="absolute inset-0 bg-white/20 backdrop-blur-md rounded-xl"></div>
+                        <div
+                            class="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-teal-500/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <i class="relative z-10 fas fa-mobile-alt text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="hidden md:hidden">
+                <div
+                    class="px-2 pt-2 pb-3 space-y-1 bg-white/10 backdrop-blur-lg rounded-xl mt-2 border border-white/20">
+                    <a href="index.html"
+                        class="block text-white hover:text-blue-200 transition-colors px-3 py-2 rounded-lg hover:bg-white/10">Home</a>
+                    <a href="about.html"
+                        class="block text-white/90 hover:text-blue-200 transition-colors px-3 py-2 rounded-lg hover:bg-white/10">About</a>
+                    <a href="services.html"
+                        class="block text-white/90 hover:text-blue-200 transition-colors px-3 py-2 rounded-lg hover:bg-white/10">Services</a>
+                        <a href="gallery.html"
+                        class="block text-white/90 hover:text-blue-200 transition-colors px-3 py-2 rounded-lg hover:bg-white/10">Gallery</a>
+                    <a href="testimonials.html"
+                        class="block text-white/90 hover:text-blue-200 transition-colors px-3 py-2 rounded-lg hover:bg-white/10">Testimonials</a>
+                    <a href="contact.html"
+                        class="block text-white/90 hover:text-blue-200 transition-colors px-3 py-2 rounded-lg hover:bg-white/10">Contact</a>
+                                            <a href="gallery.html"
+                        class="block text-white/90 hover:text-blue-200 transition-colors px-3 py-2 rounded-lg hover:bg-white/10">Gallery</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Compact Contact Modal -->
+<div id="contact-modal"
+    class="modal fixed inset-0 z-[100] bg-gray-900/70 backdrop-blur-md flex items-center justify-center opacity-0 invisible transition-opacity duration-300 ease-out"
+    onclick="closeModal(event)">
+
+    <div class="relative bg-gray-800/90 backdrop-blur-xl text-white rounded-xl shadow-[0_0_20px_rgba(0,255,255,0.15)] w-full max-w-md m-3 transform scale-95 transition-transform duration-300 hover:scale-100"
+        onclick="event.stopPropagation()">
+
+        <!-- Header -->
+        <div class="p-4 bg-gradient-to-r from-indigo-600 via-blue-500 to-teal-500 rounded-t-xl flex justify-between items-center">
+            <h3 class="text-xl font-bold">Request a Quote</h3>
+            <button onclick="closeModal()" class="text-white hover:scale-110 transition-transform">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Form -->
+        <form class="p-5 space-y-3 text-sm">
+            <p class="text-gray-300">Tell us about your event. We'll respond within 24 hours.</p>
+
+            <div>
+                <label for="modal-name" class="block text-xs font-medium text-teal-400 mb-1">Full Name</label>
+                <input type="text" id="modal-name" placeholder="Your Name"
+                    class="w-full px-3 py-2 bg-gray-700/70 border border-gray-600 rounded-lg focus:ring-2 focus:ring-teal-400 focus:border-transparent outline-none transition"
+                    required>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label for="modal-email" class="block text-xs font-medium text-teal-400 mb-1">Email</label>
+                    <input type="email" id="modal-email" placeholder="you@gmail.com"
+                        class="w-full px-3 py-2 bg-gray-700/70 border border-gray-600 rounded-lg focus:ring-2 focus:ring-teal-400 focus:border-transparent outline-none transition"
+                        required>
+                </div>
+                <div>
+                    <label for="modal-phone" class="block text-xs font-medium text-teal-400 mb-1">Phone</label>
+                    <input type="tel" id="modal-phone" placeholder="+91 "
+                        class="w-full px-3 py-2 bg-gray-700/70 border border-gray-600 rounded-lg focus:ring-2 focus:ring-teal-400 focus:border-transparent outline-none transition"
+                        required>
+                </div>
+            </div>
+
+            <div>
+                <label for="modal-event" class="block text-xs font-medium text-teal-400 mb-1">Type of Event</label>
+                <select id="modal-event"
+                    class="w-full px-3 py-2 bg-gray-700/70 border border-gray-600 rounded-lg focus:ring-2 focus:ring-teal-400 focus:border-transparent outline-none transition"
+                    required>
+                    <option value="">Select an Option</option>
+                    <option value="corporate">Corporate</option>
+                    <option value="wedding">Wedding</option>
+                    <option value="social">Party</option>
+                    <option value="custom">Custom Event</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="modal-details" class="block text-xs font-medium text-teal-400 mb-1">Event Details</label>
+                <textarea id="modal-details" rows="2"
+                    placeholder="Date, location, estimated guests..."
+                    class="w-full px-3 py-2 bg-gray-700/70 border border-gray-600 rounded-lg focus:ring-2 focus:ring-teal-400 focus:border-transparent outline-none transition"></textarea>
+            </div>
+
+            <button type="submit"
+                class="w-full bg-gradient-to-r from-teal-400 via-blue-500 to-indigo-500 hover:from-teal-500 hover:to-indigo-600 text-white font-semibold py-2.5 rounded-lg text-sm transition-all duration-300 shadow-md shadow-teal-500/30 hover:shadow-indigo-500/40">
+                Send Request
+            </button>
+        </form>
+
+        <!-- Glow Border -->
+        <div class="absolute inset-0 rounded-xl pointer-events-none border border-transparent [mask-image:linear-gradient(white,transparent)] bg-gradient-to-r from-blue-500 via-teal-400 to-indigo-600 opacity-20"></div>
+    </div>
+</div>
+
+    <!-- Services Section -->
+
+<section id="home" class="bg-hero min-h-[60vh] relative flex items-center">
+  <div class="absolute inset-0 bg-black/60"></div>
+  <div class="relative max-w-4xl mx-auto px-4 text-center">
+    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">Comprehensive Event Management Services</h1>
+    <p class="mt-4 text-lg text-gray-200 max-w-2xl mx-auto">
+      Creating extraordinary corporate experiences that inspire, educate, and propel organizations to new
+                heights.
+    </p>
+    <div class="mt-6">
+     <a href="about.html"
+                class="inline-block px-10 py-5 text-xl md:text-2xl bg-gradient-to-r from-blue-500 to-teal-500 text-white font-semibold rounded-xl shadow-lg hover:scale-105 transition-transform">
+                Turn Your Idea Into Reality
+            </a>
+    </div>
+  </div>
+</section>
+
+    <!-- Service Cards Section -->
+    <section id="services-cards"
+        class="min-h-screen flex flex-col justify-center items-center bg-gray-850 text-white py-20">
+        <div class="max-w-7xl px-4 sm:px-6 lg:px-8 text-center mb-12">
+            <!-- Tagline / Heading -->
+            <h2 class="text-5xl md:text-6xl font-bold mb-6">
+                Endless Expertise.<br>
+                Limitless Experiences.
+            </h2>
+            <p class="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto">
+                Crafting every detail with precision. Transforming ideas into unforgettable moments. Your vision is our
+                canvas, and we bring it to life with flair and finesse.
+            </p>
+        </div>
+
+        <!-- Service Cards Grid -->
+        <div class="max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+            <!-- Card examples (6 cards) -->
+            <div class="bg-gray-900 rounded-xl p-8 shadow-lg hover:shadow-2xl transition-shadow">
+                <i class="fas fa-briefcase text-5xl text-blue-500 mb-4"></i>
+                <h3 class="text-2xl font-semibold mb-2">Business Events</h3>
+                <p class="text-gray-400">Professional business events planning and execution with attention to every
+                    detail.</p>
+                <!-- Make this span clickable -->
+                <a href="#service-business-events" class="mt-4 inline-block text-blue-400 hover:underline">Explore
+                    Services</a>
+            </div>
+
+            <div class="bg-gray-900 rounded-xl p-8 shadow-lg hover:shadow-2xl transition-shadow">
+                <i class="fas fa-birthday-cake text-5xl text-pink-500 mb-4"></i>
+                <h3 class="text-2xl font-semibold mb-2">Celebrations</h3>
+                <p class="text-gray-400">Professional celebrations galore planning and execution with attention to every
+                    detail.</p>
+                <a href="#Celebrations-Galore" class="mt-4 inline-block text-blue-400 hover:underline">Explore
+                    Services</a>
+            </div>
+            <div class="bg-gray-900 rounded-xl p-8 shadow-lg hover:shadow-2xl transition-shadow">
+                <i class="fas fa-rocket text-5xl text-yellow-400 mb-4"></i>
+                <h3 class="text-2xl font-semibold mb-2">Launches</h3>
+                <p class="text-gray-400">Professional launches planning and execution with attention to every detail.
+                </p>
+                <a href="#service-launches" class="mt-4 inline-block text-blue-400 hover:underline">Explore
+                    Services</a>
+            </div>
+            <div class="bg-gray-900 rounded-xl p-8 shadow-lg hover:shadow-2xl transition-shadow">
+                <i class="fas fa-video text-5xl text-green-500 mb-4"></i>
+                <h3 class="text-2xl font-semibold mb-2">Hybrid Events</h3>
+                <p class="text-gray-400">Professional planning and execution with attention to every detail.</p>
+                <a href="#service-hybrid" class="mt-4 inline-block text-blue-400 hover:underline">Explore
+                    Services</a>
+            </div>
+            <div class="bg-gray-900 rounded-xl p-8 shadow-lg hover:shadow-2xl transition-shadow">
+                <i class="fas fa-users text-5xl text-purple-500 mb-4"></i>
+                <h3 class="text-2xl font-semibold mb-2">Industry Conventions</h3>
+                <p class="text-gray-400">Professional industry conventions planning and execution with attention to
+                    every detail.</p>
+                <a href="#service-industry" class="mt-4 inline-block text-blue-400 hover:underline">Explore
+                    Services</a>
+            </div>
+            <div class="bg-gray-900 rounded-xl p-8 shadow-lg hover:shadow-2xl transition-shadow">
+                <i class="fas fa-gem text-5xl text-orange-500 mb-4"></i>
+                <h3 class="text-2xl font-semibold mb-2">Special Projects</h3>
+                <p class="text-gray-400">Professional special projects planning and execution with attention to every
+                    detail.</p>
+                <a href="#service-special" class="mt-4 inline-block text-blue-400 hover:underline">Explore
+                    Services</a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Detailed Services Section -->
+    <section id="services-details" class="bg-gray-900 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-28">
+
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-extrabold text-white">Our Comprehensive Services</h2>
+                <p class="mt-4 text-xl text-gray-400">From concept to execution, we craft every event to be a
+                    masterpiece of precision and purpose.</p>
+            </div>
+
+            <div id="service-business-events" class="flex flex-col md:flex-row items-center gap-12 group">
+                <img src="./assets/images/EVENTSCONSULTINGSOULUTIONS.jpg" alt="Business leaders at a conference"
+                    class="rounded-xl w-full md:w-1/2 shadow-2xl transform transition-transform duration-500 group-hover:scale-105">
+                <div class="md:w-1/2">
+                    <h3 class="text-4xl font-bold mb-4">EVENTS CONSULTING & SOULUTIONS
+                    </h3>
+                    <p class="text-gray-300 mb-6">At Maya Adfinity, we stand out by offering expert consultations built
+                        on years of experience and practical solutions. We are proud to have a team of highly skilled
+                        professionals specializing in event management and digital communication. We maintain an open
+                        channel of communication with our clients throughout the planning process to ensure
+                        transparency, collaboration, and the best possible results for every project.
+                    <p>
+                    <ul class="text-gray-400 space-y-3 list-disc list-inside">
+                        <li class="transform transition-transform duration-300 group-hover:translate-x-2">Full-Service
+                            Event Production & Management</li>
+                        <li class="transform transition-transform duration-300 group-hover:translate-x-2">Strategic
+                            Content & Speaker Curation</li>
+                        <li class="transform transition-transform duration-300 group-hover:translate-x-2">Audience
+                            Engagement & Networking Solutions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="Celebrations-Galore" class="flex flex-col md:flex-row-reverse items-center gap-12 group">
+                <img src="./services/Celebrations.jpg" alt="A vibrant party celebration"
+                    class="rounded-xl w-full md:w-1/2 shadow-2xl transform transition-transform duration-500 group-hover:scale-105">
+                <div class="md:w-1/2">
+                    <h3 class="text-4xl font-bold mb-4">ENTERTAINMENT MANAGEMENT</h3>
+                    <p class="text-gray-300 mb-6">At Maya Adfinity, we specialize in creating unforgettable
+                        entertainment experiences that engage, inspire, and delight audiences. From concept development
+                        to execution, we manage every detail to ensure flawless delivery and maximum impact.
+                        Our entertainment management services cover live performances, cultural shows, music concerts,
+                        celebrity appearances, theater productions, and interactive audience experiences.
+                        With a creative approach and a dedicated team of professionals, we design and deliver
+                        entertainment programs that perfectly match the theme and purpose of your event.
+                        By combining creativity, innovation, and seamless management, we make sure every entertainment
+                        element adds value, energy, and excitement to your event..</p>
+                    <ul class="text-gray-400 space-y-3 list-disc list-inside">
+                        <li class="transform transition-transform duration-300 group-hover:translate-x-2">Bespoke
+                            Theming & Venue Sourcing</li>
+                        <li class="transform transition-transform duration-300 group-hover:translate-x-2">Guest
+                            Management & VIP Experiences</li>
+                        <li class="transform transition-transform duration-300 group-hover:translate-x-2">Live
+                            Entertainment & Creative Direction</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="service-launches" class="flex flex-col md:flex-row items-center gap-12 group">
+                <img src="./assets/images/people-taking-part-high-protocol-event.jpg"
+                    alt="A product being unveiled on a stage"
+                    class="rounded-xl w-full md:w-1/2 shadow-2xl transform transition-transform duration-500 group-hover:scale-105">
+                <div class="md:w-1/2">
+                    <h3 class="text-4xl font-bold mb-4">MEETINGS & CONFERENCE PLANNING</h3>
+                    <p class="text-gray-300 mb-6">At Maya Adfinity, we rely on our accumulated experience in organizing
+                        conferences and meetings to fully meet our clients' needs. Our team has managed hundreds of
+                        successful events, gaining strong organizational and managerial skills that align with
+                        international standards.
+                        We also support the fast-growing digital transformation by providing advanced solutions for
+                        virtual meetings and webinars. With our skilled technical team and the latest tools, we ensure
+                        high-quality, seamless experiences that match our clients' goals and ambitions.
+                    <p>
+                    <ul class="text-gray-400 space-y-3 list-disc list-inside">
+                        <li class="transform transition-transform duration-300 group-hover:translate-x-2">Interactive
+                            Product Demonstrations</li>
+                        <li class="transform transition-transform duration-300 group-hover:translate-x-2">Media &
+                            Influencer Press Kits</li>
+                        <li class="transform transition-transform duration-300 group-hover:translate-x-2">Immersive
+                            Experience Design</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="service-hybrid" class="flex flex-col md:flex-row-reverse items-center gap-12 group">
+                <img src="./services/Hybrid-Events.jpg" alt="People in a meeting with a large screen"
+                    class="rounded-xl w-full md:w-1/2 shadow-2xl transform transition-transform duration-500 group-hover:scale-105">
+                <div class="md:w-1/2">
+                    <h3 class="text-4xl font-bold mb-4">ORGANIZING EXHIBITION & BOOTHS</h3>
+                    <p class="text-gray-300 mb-6">At Maya Adfinity, we believe we have what it takes to excel in the
+                        field of exhibitions and pavilions. Our strength lies in delivering the highest standards of
+                        creativity, content innovation, and professional execution. Over the years, we have built
+                        credibility by providing complete technical, intellectual, and logistic services that ensure
+                        successful exhibitions and pavilions.
+                        In addition to organizing our own exhibitions, we have also managed numerous projects with
+                        proven success. One of our innovative achievements is the creation of special platforms and
+                        virtual tours for art exhibitions, offering audiences a modern and engaging experience with a
+                        fresh vision.</p>
+                    <ul class="text-gray-400 space-y-3 list-disc list-inside">
+                        <li class="transform transition-transform duration-300 group-hover:translate-x-2">High-Fidelity
+                            Live Streaming & AV Production</li>
+                        <li class="transform transition-transform duration-300 group-hover:translate-x-2">Interactive
+                            Virtual Platforms</li>
+                        <li class="transform transition-transform duration-300 group-hover:translate-x-2">Post-Event
+                            Analytics & Reporting</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="service-industry" class="flex flex-col md:flex-row items-center gap-12 group">
+                <img src="./services/Industry-Conventions.jpg" alt="A large convention hall with attendees"
+                    class="rounded-xl w-full md:w-1/2 shadow-2xl transform transition-transform duration-500 group-hover:scale-105">
+                <div class="md:w-1/2">
+                    <h3 class="text-4xl font-bold mb-4">INTERNAL COMMUNICATION PROGRAM</h3>
+                    <p class="text-gray-300 mb-6">At Maya Adfinity, we help companies and organizations achieve their
+                        goals by creating engaging and motivational environments that boost employee productivity. We
+                        have successfully organized a wide variety of events for both government and private sectors,
+                        including closing ceremonies, international days, and award ceremonies for employees and VIPs.
+                        Our creative concepts include folk performances, international live shows, musical programs,
+                        cultural events, and customized entertainment experiences. From annual celebrations and
+                        initiative launches to brand unveilings and gala dinners, we plan, design, and deliver every
+                        event at the highest standards while following international protocols-making us true partners
+                        in our clients' success.</p>
+                    <ul class="text-gray-400 space-y-3 list-disc list-inside">
+                        <li class="transform transition-transform duration-300 group-hover:translate-x-2">Comprehensive
+                            Exhibitor Management</li>
+                        <li class="transform transition-transform duration-300 group-hover:translate-x-2">Venue Layout &
+                            Traffic Flow Optimization</li>
+                        <li class="transform transition-transform duration-300 group-hover:translate-x-2">Multi-Track
+                            Session Planning & Coordination</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="service-special" class="flex flex-col md:flex-row-reverse items-center gap-12 group">
+                <img src="./services/banquet.jpg" alt="A banquet hall set up for a gala"
+                    class="rounded-xl w-full md:w-1/2 shadow-2xl transform transition-transform duration-500 group-hover:scale-105">
+                <div class="md:w-1/2">
+                    <h3 class="text-4xl font-bold mb-4">Special Projects & One-of-a-Kind Events</h3>
+                    <p class="text-gray-300 mb-6">Some visions are so unique they require a completely custom approach.
+                        Our Special Projects team thrives on these challenges, providing tailored solutions for
+                        intricate or highly confidential events. We work with you to bring your most ambitious ideas to
+                        life, ensuring a flawless and exclusive experience.</p>
+                    <ul class="text-gray-400 space-y-3 list-disc list-inside">
+                        <li class="transform transition-transform duration-300 group-hover:translate-x-2">Custom Concept
+                            Development & Design</li>
+                        <li class="transform transition-transform duration-300 group-hover:translate-x-2">Confidential &
+                            Sensitive Event Management</li>
+                        <li class="transform transition-transform duration-300 group-hover:translate-x-2">Luxury &
+                            High-Profile Event Coordination</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+            <!-- CTA Section -->
+    <section class="py-20 relative bg-cta">
+        <div class="absolute inset-0 bg-gray-900/80"></div>
+        <div class="relative z-10 max-w-4xl mx-auto text-center px-4">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">Let's Make Your Next Event Exceptional</h2>
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                Partner with us to create memorable experiences that will leave lasting impressions on your guests and
+                exceed your expectations.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html"
+                    class="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white px-8 py-3 rounded-lg transition-all font-medium text-center">
+                    Plan your Event
+                </a>
+                <a href="contact.html"
+                    class="border border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-white px-8 py-3 rounded-lg transition-all font-medium text-center">
+                    Contact us
+                </a>
+            </div>
+        </div>
+    </section>
+
+     <!-- Footer -->
+    <footer class="bg-gray-800 border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <img src="assets/images/MAYA_LOGO.png" alt="Maya Events Logo" class="h-12 w-auto mb-4">
+                    <p class="text-gray-400 mb-4">Creating Memorable Events in Bangalore</p>
+                    <p class="text-gray-400 text-sm">
+                        Your premier destination for exceptional event planning and unforgettable experiences across
+                        Karnataka and beyond.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-blue-400 transition-colors">Home</a>
+                        </li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-blue-400 transition-colors">About</a>
+                        </li>
+                        <li><a href="service1.html"
+                                class="text-gray-400 hover:text-blue-400 transition-colors">Service</a></li>
+                                                        <li><a href="gallery.html"
+                                class="text-gray-400 hover:text-blue-400 transition-colors">Gallery</a></li>
+                        <li><a href="testimonials.html"
+                                class="text-gray-400 hover:text-blue-400 transition-colors">Testimonials</a></li>
+                        <li><a href="contact.html"
+                                class="text-gray-400 hover:text-blue-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Contact Us</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>📍 MG Road, Bangalore 560001, Karnataka</li>
+                        <li>📞 +91 80 1234 5678</li>
+                        <li>✉️ info@mayaevents.com</li>
+                        <li>🕒 Mon - Fri: 9AM - 6PM IST</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Subscribe</h4>
+                    <p class="text-gray-400 mb-4 text-sm">Stay updated with our latest events and special offers.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email"
+                            class="flex-1 px-4 py-2 bg-gray-700 border border-gray-600 rounded-l-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-r-lg transition-colors">
+                            Subscribe
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 pt-8 mt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">© 2024 Maya Events. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+<!-- Compact Contact Modal -->
+<div id="contact-modal"
+    class="modal fixed inset-0 z-[100] bg-gray-900/70 backdrop-blur-md flex items-center justify-center opacity-0 invisible transition-opacity duration-300 ease-out"
+    onclick="closeModal(event)">
+
+    <div class="relative bg-gray-800/90 backdrop-blur-xl text-white rounded-xl shadow-[0_0_20px_rgba(0,255,255,0.15)] w-full max-w-md m-3 transform scale-95 transition-transform duration-300 hover:scale-100"
+        onclick="event.stopPropagation()">
+
+        <!-- Header -->
+        <div class="p-4 bg-gradient-to-r from-indigo-600 via-blue-500 to-teal-500 rounded-t-xl flex justify-between items-center">
+            <h3 class="text-xl font-bold">Request a Quote</h3>
+            <button onclick="closeModal()" class="text-white hover:scale-110 transition-transform">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Form -->
+        <form class="p-5 space-y-3 text-sm">
+            <p class="text-gray-300">Tell us about your event. We'll respond within 24 hours.</p>
+
+            <div>
+                <label for="modal-name" class="block text-xs font-medium text-teal-400 mb-1">Full Name</label>
+                <input type="text" id="modal-name" placeholder="Your Name"
+                    class="w-full px-3 py-2 bg-gray-700/70 border border-gray-600 rounded-lg focus:ring-2 focus:ring-teal-400 focus:border-transparent outline-none transition"
+                    required>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label for="modal-email" class="block text-xs font-medium text-teal-400 mb-1">Email</label>
+                    <input type="email" id="modal-email" placeholder="you@gmail.com"
+                        class="w-full px-3 py-2 bg-gray-700/70 border border-gray-600 rounded-lg focus:ring-2 focus:ring-teal-400 focus:border-transparent outline-none transition"
+                        required>
+                </div>
+                <div>
+                    <label for="modal-phone" class="block text-xs font-medium text-teal-400 mb-1">Phone</label>
+                    <input type="tel" id="modal-phone" placeholder="+91 "
+                        class="w-full px-3 py-2 bg-gray-700/70 border border-gray-600 rounded-lg focus:ring-2 focus:ring-teal-400 focus:border-transparent outline-none transition"
+                        required>
+                </div>
+            </div>
+
+            <div>
+                <label for="modal-event" class="block text-xs font-medium text-teal-400 mb-1">Type of Event</label>
+                <select id="modal-event"
+                    class="w-full px-3 py-2 bg-gray-700/70 border border-gray-600 rounded-lg focus:ring-2 focus:ring-teal-400 focus:border-transparent outline-none transition"
+                    required>
+                    <option value="">Select an Option</option>
+                    <option value="corporate">Corporate</option>
+                    <option value="wedding">Wedding</option>
+                    <option value="social">Party</option>
+                    <option value="custom">Custom Event</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="modal-details" class="block text-xs font-medium text-teal-400 mb-1">Event Details</label>
+                <textarea id="modal-details" rows="2"
+                    placeholder="Date, location, estimated guests..."
+                    class="w-full px-3 py-2 bg-gray-700/70 border border-gray-600 rounded-lg focus:ring-2 focus:ring-teal-400 focus:border-transparent outline-none transition"></textarea>
+            </div>
+
+            <button type="submit"
+                class="w-full bg-gradient-to-r from-teal-400 via-blue-500 to-indigo-500 hover:from-teal-500 hover:to-indigo-600 text-white font-semibold py-2.5 rounded-lg text-sm transition-all duration-300 shadow-md shadow-teal-500/30 hover:shadow-indigo-500/40">
+                Send Request
+            </button>
+        </form>
+
+        <!-- Glow Border -->
+        <div class="absolute inset-0 rounded-xl pointer-events-none border border-transparent [mask-image:linear-gradient(white,transparent)] bg-gradient-to-r from-blue-500 via-teal-400 to-indigo-600 opacity-20"></div>
+    </div>
+</div>
+
+<script>
+    const modal = document.getElementById('contact-modal');
+    let popupTimer;
+
+    function openModal() {
+        modal.classList.remove('invisible', 'opacity-0');
+        modal.classList.add('visible', 'opacity-100');
+        modal.querySelector('div').classList.replace('scale-95', 'scale-100');
+        document.body.style.overflow = 'hidden';
+        clearInterval(popupTimer);
+    }
+
+    function closeModal(event) {
+        if (event && event.target !== modal && event.target.closest('div')) return;
+        modal.classList.remove('visible', 'opacity-100');
+        modal.classList.add('invisible', 'opacity-0');
+        modal.querySelector('div').classList.replace('scale-100', 'scale-95');
+        document.body.style.overflow = '';
+        startPopupTimer();
+    }
+
+    modal.addEventListener('click', (e) => e.target === modal && closeModal());
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && modal.classList.contains('visible')) closeModal();
+    });
+
+    function startPopupTimer() {
+        clearInterval(popupTimer);
+        popupTimer = setInterval(openModal, 20000);
+    }
+
+    startPopupTimer();
+</script>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Testimonial Carousel
+        const testimonialContainer = document.getElementById('testimonial-container');
+        const testimonials = testimonialContainer.querySelectorAll('.testimonial-card');
+        const nextBtn = document.querySelector('.next-btn');
+        const prevBtn = document.querySelector('.prev-btn');
+
+        let currentIndex = 0;
+
+        function showTestimonial(index) {
+            testimonials.forEach((card, i) => {
+                if (i === index) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+            });
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % testimonials.length;
+            showTestimonial(currentIndex);
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + testimonials.length) % testimonials.length;
+            showTestimonial(currentIndex);
+        });
+
+        // Initial display
+        showTestimonial(currentIndex);
+    </script>
+</body>
+
+</html>
